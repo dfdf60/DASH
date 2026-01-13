@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>داشبورد تفاعلي – الشرقية (الأحساء + الدمام + حفر الباطن)</title>
+  <style>
+:root{
+  --bg1:#f7fbff;
+  --bg2:#f2fff8;
+  --card:#ffffff;
+  --text:#0b1b2b;
+  --muted:#4b657a;
+  --line:rgba(10, 35, 55, .12);
+  --accent:#14b8a6;   /* teal */
+  --accent2:#60a5fa;  /* sky */
+  --accent3:#f59e0b;  /* amber */
+  --shadow: 0 14px 30px rgba(15, 23, 42, .08);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans Arabic", "Noto Sans", sans-serif;
+  background:
+    radial-gradient(900px 500px at 10% 0%, rgba(20,184,166,.16), transparent 60%),
+    radial-gradient(900px 600px at 110% 10%, rgba(96,165,250,.18), transparent 60%),
+    linear-gradient(180deg, var(--bg1), var(--bg2));
+  color:var(--text);
+  direction:rtl;
+}
+.container{max-width:1120px; margin:0 auto; padding:22px}
+.topbar{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:14px 16px; border:1px solid var(--line); border-radius:18px;
+  background: rgba(255,255,255,.78);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+}
+.brand{display:flex; align-items:center; gap:10px}
+.logo{
+  width:42px;height:42px;border-radius:16px;
+  border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  background: linear-gradient(135deg, rgba(20,184,166,.20), rgba(96,165,250,.18));
+  font-weight:900;color: #075985;
+}
+.grid{display:grid; grid-template-columns: repeat(12, 1fr); gap:12px; margin-top:14px}
+.card{
+  border:1px solid var(--line);
+  border-radius:18px;
+  background: var(--card);
+  padding:14px;
+  box-shadow: var(--shadow);
+}
+.card h3{margin:0 0 8px 0; font-size:13px; color:var(--muted); font-weight:700}
+.kpi{font-size:22px; font-weight:900; letter-spacing:.2px}
+.sub{color:var(--muted); font-size:12px; margin-top:6px; line-height:1.6}
+.btns{display:flex; gap:8px; flex-wrap:wrap}
+button{
+  cursor:pointer;
+  border:1px solid var(--line);
+  background: rgba(255,255,255,.9);
+  color: var(--text);
+  padding:9px 12px;
+  border-radius:14px;
+  font-weight:800;
+}
+button:hover{border-color: rgba(20,184,166,.55)}
+.section-title{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.pill{
+  font-size:12px; color:var(--muted);
+  padding:6px 10px; border:1px solid var(--line); border-radius:999px;
+  background: rgba(20,184,166,.06);
+}
+.hr{height:1px; background:var(--line); margin:10px 0}
+.bars{display:flex; flex-direction:column; gap:10px; margin-top:6px}
+.barRow{display:grid; grid-template-columns: 190px 1fr 120px; gap:10px; align-items:center}
+.label{color:var(--muted); font-size:13px; font-weight:700}
+.track{
+  height:12px;
+  background: rgba(15, 23, 42, .04);
+  border:1px solid var(--line);
+  border-radius:999px;
+  overflow:hidden; position:relative
+}
+.fill{
+  height:100%; width:0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius:999px
+}
+.value{font-variant-numeric: tabular-nums; text-align:left; color:var(--text); font-weight:900}
+.tooltip{
+  position:absolute; top:-34px; right:10px;
+  background: rgba(11, 27, 43, .92);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.14);
+  padding:6px 10px; border-radius:12px;
+  font-size:12px;
+  opacity:0; pointer-events:none; transition:.15s;
+  white-space:nowrap;
+}
+.track:hover .tooltip{opacity:1}
+.note{
+  padding:12px 14px;
+  border-radius:16px;
+  border:1px solid rgba(20,184,166,.24);
+  background: linear-gradient(180deg, rgba(20,184,166,.06), rgba(96,165,250,.05));
+  line-height:1.8;
+  font-size:13px;
+}
+.small{font-size:12px; color:var(--muted)}
+.chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+.chip{
+  border:1px solid var(--line);
+  background: rgba(245,158,11,.10);
+  color:#7c4a00;
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:800;
+}
+.footer{margin-top:14px; color:var(--muted); font-size:12px}
+@media (max-width: 850px){
+  .barRow{grid-template-columns: 1fr; gap:6px}
+  .value{text-align:right}
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">ش</div>
+        <div>
+          <div style="font-size:16px;font-weight:950">داشبورد تفاعلي للمناطق</div>
+          <div class="small">الشرقية (الأحساء + الدمام + حفر الباطن)</div>
+        </div>
+      </div>
+      <div class="btns">
+        <button onclick="toggle('summary')">إظهار/إخفاء الملخص</button>
+        <button onclick="window.print()">طباعة / حفظ PDF</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      
+        <div class="card" style="grid-column: span 3;">
+          <h3>إجمالي الزيارات</h3>
+          <div class="kpi">665</div>
+          <div class="sub">المجموع الكلي للزيارات في المنطقة</div>
+        </div>
+        
+
+        <div class="card" style="grid-column: span 3;">
+          <h3>يرغب بزيارة المندوب</h3>
+          <div class="kpi">32.2%</div>
+          <div class="sub">نسبة العملاء الذين طلبوا زيارة/تنزيل بضاعة</div>
+        </div>
+        
+
+        <div class="card" style="grid-column: span 3;">
+          <h3>عدم مرور المندوب</h3>
+          <div class="kpi">32.3%</div>
+          <div class="sub">مؤشر فقد العملاء المرتبط بغياب الزيارة (إن توفر)</div>
+        </div>
+        
+
+        <div class="card" style="grid-column: span 3;">
+          <h3>الشكاوى المغلقة</h3>
+          <div class="kpi">215</div>
+          <div class="sub">عدد الشكاوى التي تم إغلاقها</div>
+        </div>
+        
+
+        <div class="card" style="grid-column: span 3;">
+          <h3>القيمة المسترجعة (ريال)</h3>
+          <div class="kpi">1,631,719 ر.س</div>
+          <div class="sub">قيمة مالية مسترجعة نتيجة معالجة الشكاوى</div>
+        </div>
+        
+
+        <div class="card" style="grid-column: span 3;">
+          <h3>نسبة التنافسية على الرف</h3>
+          <div class="kpi">10.0%</div>
+          <div class="sub">مستوى حضور المنافسين على الرف</div>
+        </div>
+        
+
+      <div class="card" style="grid-column: span 12;">
+        <div class="section-title">
+          <h3 style="margin:0">مؤشرات تركيز (حسب بيانات المنطقة)</h3>
+          <span class="pill">مؤشرات نسبية — تلميح عند المرور</span>
+        </div>
+        <div class="hr"></div>
+        <div class="bars">
+          
+          <div class="barRow" id="bar_0">
+            <div class="label">عدم مرور المندوب</div>
+            <div class="track">
+              <div class="tooltip"></div>
+              <div class="fill"></div>
+            </div>
+            <div class="value"></div>
+          </div>
+        
+          <div class="barRow" id="bar_1">
+            <div class="label">يرغب زيارة المندوب</div>
+            <div class="track">
+              <div class="tooltip"></div>
+              <div class="fill"></div>
+            </div>
+            <div class="value"></div>
+          </div>
+        
+          <div class="barRow" id="bar_2">
+            <div class="label">تقييم ضعيف</div>
+            <div class="track">
+              <div class="tooltip"></div>
+              <div class="fill"></div>
+            </div>
+            <div class="value"></div>
+          </div>
+        
+        </div>
+        <div class="chips"><span class="chip">الطلب على زيارة المندوب مرتفع → فرصة لرفع التغطية وتحسين الخدمة.</span><span class="chip">نسبة تقييم «ضعيف» تستلزم تحسين التواصل والمواعيد.</span></div>
+      </div>
+
+      <div class="card" style="grid-column: span 12;" id="summary" data-hidden="0">
+        <div class="section-title">
+          <h3 style="margin:0">ملخص تنفيذي مختصر</h3>
+          <span class="pill">جاهز للاجتماعات</span>
+        </div>
+        <div class="hr"></div>
+        <div class="note">
+          <b>التركيز:</b> إبراز أثر انتظام الزيارة على الشكاوى ورغبة العملاء بزيارة المندوب، مع إضافة أقوى نقطة مميزة للمنطقة.
+          <div class="hr"></div>
+          <b>إجراءات مقترحة:</b>
+          <ol><li>أولوية عاجلة: معالجة «عدم مرور المندوب» لأنها مرتفعة في هذه المنطقة.</li><li>تفعيل جدول زيارات ثابت + متابعة التزام المندوبين (شهريًا كحد أدنى).</li><li>قائمة «يرغب زيارة المندوب» تُنفذ خلال 7–14 يوم مع توثيق الزيارة.</li><li>ربط الشكاوى بالزيارة (قبل/بعد) لقياس أثر المعالجة وتقليل التكرار.</li><li>تحسين جودة التواصل: رسائل قبل الزيارة + التزام موعد + متابعة بعد الزيارة.</li></ol>
+        </div>
+        <div class="footer">آخر تحديث: 2026-01-13 • ملف محلي (بدون إنترنت)</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+
+function setBar(id, percent, label){
+  const row = document.getElementById(id);
+  const fill = row.querySelector('.fill');
+  const val = row.querySelector('.value');
+  const tip = row.querySelector('.tooltip');
+  if(percent === null || percent === undefined || Number.isNaN(percent)){
+    row.style.display = "none";
+    return;
+  }
+  const p = Math.max(0, Math.min(100, percent));
+  fill.style.width = p + "%";
+  val.textContent = p.toFixed(1) + "%";
+  tip.textContent = label + ": " + p.toFixed(1) + "%";
+}
+function toggle(id){
+  const el = document.getElementById(id);
+  const isHidden = el.getAttribute("data-hidden")==="1";
+  el.style.display = isHidden ? "block" : "none";
+  el.setAttribute("data-hidden", isHidden ? "0" : "1");
+}
+
+setBar('bar_0', 32.3, 'عدم مرور المندوب');
+setBar('bar_1', 32.2, 'يرغب زيارة المندوب');
+setBar('bar_2', 28.0, 'تقييم ضعيف');
+</script>
+</body>
+</html>
